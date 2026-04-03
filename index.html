@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 50%, #DC143C 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .music-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .music-btn.playing {
+            background: #DC143C;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message {
+            font-size: 1.8rem;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .gallery-section {
+            width: 100%;
+            padding: 50px 0;
+        }
+
+        .gallery-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    text-align: center; /* ADICIONADO PARA CENTRALIZAR */
+    width: 100%; /* ADICIONADO PARA CENTRALIZAR */
+}
+
+        .gallery-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 600px; /* AUMENTADO DE 400px PARA 600px */
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .gallery {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery img {
+            width: 1000px;
+            height: 600px; /* AUMENTADO DE 400px PARA 600px */
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: 20px;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1.3rem; }
+            .gallery-title { font-size: 2rem; }
+            .gallery img { width: 100vw; height: 450px; } /* AUMENTADO DE 300px PARA 450px */
+            .gallery-container { height: 450px; } /* AUMENTADO DE 300px PARA 450px */
+        }
+
+        .heart {
+            position: fixed;
+            color: #FF69B4;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 100;
+            animation: float 3s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-container">
+        <button class="music-btn" id="musicBtn">🎵 Tocar Música</button>
+    </div>
+
+    <div class="container">
+        <h1>🎉 FELIZ ANIVERSÁRIO! 🎉</h1>
+        <div class="message">
+            decidir oq colocar feliz aniversario
+        </div>
+    </div>
+
+    <div class="gallery-section">
+        <h2 class="gallery-title">                        Nossas Memórias 💕</h2>
+        <div class="gallery-container">
+            <button class="nav-arrow prev" id="prevBtn">‹</button>
+            <div class="gallery" id="gallery">
+                <!-- SUBSTITUA AS IMAGENS PELAS SUAS FOTOS -->
+                <img src="imagem/foto1.jpeg" alt="Foto 1">
+                <img src="imagem/foto2.jpeg" alt="Foto 2">
+                <img src="imagem/foto3.jpeg" alt="Foto 3">
+                <img src="imagem/foto4.jpeg" alt="Foto 4">
+                <img src="imagem/foto5.jpeg" alt="Foto 5">
+                <img src="imagem/foto6.jpeg" alt="Foto 6">
+                <img src="imagem/foto7.jpeg" alt="Foto 7">
+                <img src="imagem/foto8.jpeg" alt="Foto 8">
+            </div>
+            <button class="nav-arrow next" id="nextBtn">›</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="midia/Jorge & Mateus - É Amor (Os Anjos Cantam) [Áudio Oficial] - Jorge & Mateus Oficial (youtube).mp3" type="audio/mp3">
+        <!-- Para usar a música real do Spotify, você precisaria de uma versão MP3 local -->
+        <!-- Substitua pelo link da música Jorge & Mateus que você tiver -->
+    </audio>
+
+    <script>
+        // Música de fundo (substitua pelo link da música real)
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵 Tocar Música';
+                musicBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.textContent = '⏸️ Pausar Música';
+                musicBtn.classList.add('playing');
+                isPlaying = true;
+            }
+        });
+
+        // Galeria de fotos
+        const gallery = document.getElementById('gallery');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const images = gallery.querySelectorAll('img');
+        let currentIndex = 0;
+
+        function updateGallery() {
+            const translateX = -currentIndex * 1000;
+            gallery.style.transform = `translateX(${translateX}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateGallery();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateGallery();
+        });
+
+        // Auto-avanço da galeria
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateGallery();
+        }, 4000);
+
+        // Corações flutuantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Iniciar com música pausada
+        music.volume = 0.3;
+    </script>
+</body>
+</html>
